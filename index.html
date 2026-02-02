@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Something For You</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      animation: fadeIn 0.8s ease;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .primary {
+      background: #ff4b5c;
+      color: white;
+    }
+
+    .secondary {
+      background: #f1f1f1;
+      color: #333;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card"></div>
+
+  <script>
+    function screenOne() {
+      document.getElementById('card').innerHTML = `
+        <h1>Hey Kaite 👀</h1>
+        <p>I made this just for you…<br>and it starts with a little curiosity ✨</p>
+        <div class="buttons">
+          <button class="primary" onclick="screenTwo()">Okay, I’m curious 💕</button>
+        </div>
+      `;
+    }
+
+    function screenTwo() {
+      document.getElementById('card').innerHTML = `
+        <h1>Quick question 🤫</h1>
+        <p>There’s one day coming up that feels… important.<br>And I didn’t want to rush this.</p>
+        <div class="buttons">
+          <button class="primary" onclick="screenThree()">Tell me more 😌</button>
+          <button class="secondary" onclick="screenAlt()">You’re teasing 😏</button>
+        </div>
+      `;
+    }
+
+    function screenAlt() {
+      document.getElementById('card').innerHTML = `
+        <h1>Maybe a little 😅</h1>
+        <p>But only because some things are worth the suspense.</p>
+        <div class="buttons">
+          <button class="primary" onclick="screenThree()">Alright, continue 💖</button>
+        </div>
+      `;
+    }
+
+    function screenThree() {
+      document.getElementById('card').innerHTML = `
+        <h1>So here it is 💘</h1>
+        <p>February 14 is coming up…<br>and I realized I’d really love to spend it with you.</p>
+        <p>Kaite, will you be my Valentine? 🌹</p>
+        <div class="buttons">
+          <button class="primary" onclick="finalYes()">Yes 💖</button>
+          <button class="secondary" onclick="finalNo()">Awww 🥺</button>
+        </div>
+      `;
+    }
+
+    function finalYes() {
+      document.getElementById('card').innerHTML = `
+        <h1>You just made me smile 😍</h1>
+        <p>It’s official then 💕<br>February 14 is ours.</p>
+        <p>Can’t wait to see you 🌹</p>
+      `;
+    }
+
+    function finalNo() {
+      document.getElementById('card').innerHTML = `
+        <h1>That’s okay 💛</h1>
+        <p>I’m really glad you took the time to go through this.<br>You’re genuinely special.</p>
+      `;
+    }
+
+    screenOne();
+  </script>
+</body>
+</html>
